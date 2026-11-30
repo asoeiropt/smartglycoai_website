@@ -489,8 +489,15 @@ function openLightbox(event, imageUrl) {
     ensureLightboxControls();
 
     const activeModal = document.querySelector('.version-modal:not(.hidden)');
+    const reportTableBody = document.getElementById('problems-tbody');
+
     if (activeModal) {
         const imgs = Array.from(activeModal.querySelectorAll('img'));
+        currentGallery = imgs.map(img => img.getAttribute('src'));
+        currentImageIndex = currentGallery.indexOf(imageUrl);
+        if (currentImageIndex === -1) currentImageIndex = 0;
+    } else if (reportTableBody) {
+        const imgs = Array.from(reportTableBody.querySelectorAll('img'));
         currentGallery = imgs.map(img => img.getAttribute('src'));
         currentImageIndex = currentGallery.indexOf(imageUrl);
         if (currentImageIndex === -1) currentImageIndex = 0;
@@ -1070,7 +1077,347 @@ function initUnifiedFooter() {
 
 
 // =========================================================================
-// 10. INICIALIZAÇÃO ÚNICA (Splash Screen "Magic Move", Preloader & Barra)
+// 10. STAGE 5: AVALIAÇÃO HEURÍSTICA (Tabela Interativa, Filtros & Gráficos)
+// =========================================================================
+
+function initStage5Evaluation() {
+    const tbody = document.getElementById('problems-tbody');
+    if (!tbody) return;
+
+    const heuristicLabels = {
+        H1: "H1: Visibility of system status",
+        H2: "H2: Match between system and the real world",
+        H3: "H3: User control and freedom",
+        H4: "H4: Consistency and standards",
+        H5: "H5: Error prevention",
+        H6: "H6: Recognition rather than recall",
+        H7: "H7: Flexibility and efficiency of use",
+        H8: "H8: Aesthetic and minimalist design",
+        H9: "H9: Help users recognize, diagnose and recover from errors",
+        H10: "H10: Help and documentation"
+    };
+
+    const severityConfig = {
+        4: { label: "4 • Catastrophic", classes: "bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-800/50" },
+        3: { label: "3 • Major",        classes: "bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 border-orange-200/70 dark:border-orange-800/50" },
+        2: { label: "2 • Minor",        classes: "bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-800/50" },
+        1: { label: "1 • Cosmetic",     classes: "bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border-blue-200/70 dark:border-blue-800/50" },
+        0: { label: "0 • None",         classes: "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600" }
+    };
+
+    const evaluationProblems = [
+        {
+            id: 1,
+            title: "Language selector only has flags",
+            heuristics: ["H4", "H2"],
+            description: "Language is changed with the Portuguese and UK flags and nothing else. Flags are countries, not languages, and the selected one is only marked with a thin outline.",
+            severity: 1,
+            solution: "Write PT/EN, with or without the flag, and make the selected language easier to see.",
+            screenshotRef: "Fig. 1",
+            img: "img/stage5/Fig01_flags.png"
+        },
+        {
+            id: 2,
+            title: "Vote is sent before the zone is confirmed",
+            heuristics: ["H5"],
+            description: "The page takes the zone from the QR code (for example \"Seated in: Back\"). After the vote the teacher is told that people in the back are hot, and only then the pop-up asks \"Are you sitting in the back rows?\". A student sitting somewhere else sends wrong information.",
+            severity: 2,
+            solution: "Confirm the zone first and only then tell the teacher.",
+            screenshotRef: "Fig. 2",
+            img: "img/stage5/Fig02_zone.png"
+        },
+        {
+            id: 3,
+            title: "Vote cooldown message is confusing",
+            heuristics: ["H1", "H3"],
+            description: "After voting the page says \"You can vote again in 29:59\", but the pop-up also says \"Until then you can change your vote\". Cold and Hot look the same as before, so it is not clear if a wrong tap can be corrected.",
+            severity: 2,
+            solution: "Say clearly that the vote can be changed during that time and make the buttons show it.",
+            screenshotRef: "Fig. 3",
+            img: "img/stage5/Fig03_cooldown.png"
+        },
+        {
+            id: 4,
+            title: "\"Report a new problem\" is ambiguous",
+            heuristics: ["H2"],
+            description: "Inside an existing fault it is not clear if this means the same equipment or another fault.",
+            severity: 1,
+            solution: "Rename it to \"Report a different projector problem\".",
+            screenshotRef: "Fig. 4",
+            img: "img/stage5/Fig04_reportnew.png"
+        },
+        {
+            id: 5,
+            title: "\"Send request\" looks ready before the form is filled",
+            heuristics: ["H5", "H1"],
+            description: "In the new fault form the button is solid teal even when \"What's wrong?\" and \"Does this stop the class?\" have no answer, so it looks like the form can already be sent.",
+            severity: 2,
+            solution: "Make it lighter until the required answers are given and mark which fields are mandatory.",
+            screenshotRef: "Fig. 5",
+            img: "img/stage5/Fig05_sendbtn.png"
+        },
+        {
+            id: 6,
+            title: "\"Description (optional)\" is not optional",
+            heuristics: ["H4"],
+            description: "If no option is chosen under \"What's wrong?\", the form asks for a description, although the label says optional.",
+            severity: 1,
+            solution: "Change the label so it matches the rule.",
+            screenshotRef: "Fig. 6",
+            img: "img/stage5/Fig06_desc.png"
+        },
+        {
+            id: 7,
+            title: "Same example text in every fault type",
+            heuristics: ["H4", "H2"],
+            description: "In the new fault form for Sockets the description example is still the projector one (\"E.g. the image flickers and turns off\"). It is the same in Sound, Light and Climate.",
+            severity: 1,
+            solution: "Use an example for each type, like \"E.g. the microphone has interference\" for Sound.",
+            screenshotRef: "Fig. 7",
+            img: "img/stage5/Fig07_placeholder.png"
+        },
+        {
+            id: 8,
+            title: "\"End class and close room\" looks like an everyday action",
+            heuristics: ["H5", "H4"],
+            description: "In Teacher mode the button is always at the bottom and has the same solid purple as everyday actions like Unlock or Turn on. It is easy to tap by mistake during the class.",
+            severity: 2,
+            solution: "Give it a different style (secondary or warning) or put it at the end of the page.",
+            screenshotRef: "Fig. 8",
+            img: "img/stage5/Fig08_endclass.png"
+        },
+        {
+            id: 9,
+            title: "Temperature written in two ways",
+            heuristics: ["H4"],
+            description: "In Equipment the summary says \"24°\" and the AC 1 row right below says \"24 °C\".",
+            severity: 1,
+            solution: "Write \"24 °C\" everywhere.",
+            screenshotRef: "Fig. 9",
+            img: "img/stage5/Fig09_temp.png"
+        },
+        {
+            id: 10,
+            title: "\"Windows\" has a blinds icon",
+            heuristics: ["H2", "H4"],
+            description: "The Windows switch uses a blinds icon, which does not look like a window.",
+            severity: 1,
+            solution: "Use a window icon or call it \"Blinds\".",
+            screenshotRef: "Fig. 10",
+            img: "img/stage5/Fig10_windows.png"
+        },
+        {
+            id: 11,
+            title: "Sidebar number does not match the Requests list",
+            heuristics: ["H1", "H4"],
+            description: "The sidebar shows 3 on Requests, but the list with the default filter \"Open\" has 4 requests (3 New and 1 In progress).",
+            severity: 2,
+            solution: "Make the number follow the default filter, or say that it only counts new requests.",
+            screenshotRef: "Fig. 11",
+            img: "img/stage5/Fig11_badge.png"
+        },
+        {
+            id: 12,
+            title: "Team field is empty but the button names a team",
+            heuristics: ["H4"],
+            description: "The Team field says \"Choose team...\" while the button below says \"Send to the Audiovisual team\".",
+            severity: 2,
+            solution: "Fill the Team field with the suggested team.",
+            screenshotRef: "Fig. 12",
+            img: "img/stage5/Fig12_team.png"
+        },
+        {
+            id: 13,
+            title: "Status changes with one click",
+            heuristics: ["H5", "H3"],
+            description: "In the request detail the New / In progress / Resolved bar changes the status as soon as it is clicked. A wrong click on Resolved closes the request without asking.",
+            severity: 2,
+            solution: "Ask for confirmation when setting Resolved, or show an \"Undo\" message.",
+            screenshotRef: "Fig. 13",
+            img: "img/stage5/Fig13_statusbar.png"
+        },
+        {
+            id: 14,
+            title: "Selected request moves in the list",
+            heuristics: ["H1"],
+            description: "After sending #214 to the team, it goes from 1st to 4th place in the list and the manager loses track of it.",
+            severity: 2,
+            solution: "Keep the row where it was, or group the list by status.",
+            screenshotRef: "Fig. 14",
+            img: "img/stage5/Fig14_jump.png"
+        },
+        {
+            id: 15,
+            title: "Header clock and Schedule disagree",
+            heuristics: ["H1", "H4"],
+            description: "Scenario 3 starts on Monday 16 Nov at 21:40. After sending the teams the clock jumps to Thursday 19 Nov 10:45 (\"Since 2 d\"), but the Schedule still shows Monday as \"today\".",
+            severity: 2,
+            solution: "Use the same clock in the whole app and move it only by the simulated waiting time.",
+            screenshotRef: "Fig. 15",
+            img: "img/stage5/Fig15_clock.png"
+        },
+        {
+            id: 16,
+            title: "Disabled button looks like the active ones",
+            heuristics: ["H1", "H4"],
+            description: "\"Turn off selected AC/lights\" is disabled but looks almost the same as the active buttons in the rows above (\"Turn off AC\", \"Lock\").",
+            severity: 1,
+            solution: "Use a clearer disabled style (grey fill, grey text).",
+            screenshotRef: "Fig. 16",
+            img: "img/stage5/Fig16_batch.png"
+        },
+        {
+            id: 17,
+            title: "Empty \"Status\" column in Energy",
+            heuristics: ["H8", "H6"],
+            description: "In \"Rooms that waste the most\" the Status column only has dashes, even after a rule is created.",
+            severity: 1,
+            solution: "Show something useful (for example \"Rule active\") or remove the column.",
+            screenshotRef: "Fig. 17",
+            img: "img/stage5/Fig17_energy.png"
+        }
+    ];
+
+    function renderHeuristicBars() {
+        const container = document.getElementById("heuristic-bars");
+        if (!container) return;
+
+        const counts = {};
+        Object.keys(heuristicLabels).forEach(h => counts[h] = 0);
+        evaluationProblems.forEach(p => p.heuristics.forEach(h => counts[h]++));
+
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const max = sorted[0][1] || 1;
+
+        container.innerHTML = sorted.map(([code, count]) => {
+            const pct = Math.round((count / max) * 100);
+            const shortName = heuristicLabels[code].replace(`${code}: `, "");
+            return `
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-gray-700 dark:text-gray-300 truncate pr-2">
+                            <span class="font-bold text-rose-600 dark:text-rose-400">${code}</span> · ${shortName}
+                        </span>
+                        <span class="font-bold text-gray-900 dark:text-white flex-shrink-0">${count}</span>
+                    </div>
+                    <div class="w-full h-2 bg-gray-100 dark:bg-gray-700/70 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-600 transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    let activeSeverity = "all";
+    let activeHeuristic = "all";
+    let searchQuery = "";
+
+    function renderTable() {
+        const counter = document.getElementById("results-counter");
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = evaluationProblems.filter(item => {
+            const matchSev = activeSeverity === "all" || String(item.severity) === activeSeverity;
+            const matchHeur = activeHeuristic === "all" || item.heuristics.includes(activeHeuristic);
+            const matchQuery = !q || (
+                item.title.toLowerCase().includes(q) ||
+                item.description.toLowerCase().includes(q) ||
+                item.solution.toLowerCase().includes(q) ||
+                item.screenshotRef.toLowerCase().includes(q) ||
+                String(item.id) === q
+            );
+            return matchSev && matchHeur && matchQuery;
+        });
+
+        if (counter) {
+            counter.textContent = `Showing ${filtered.length} of ${evaluationProblems.length} Problems`;
+        }
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="py-10 px-6 text-center text-gray-500 dark:text-gray-400">
+                        No usability issues match the current filters.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(item => {
+            const sev = severityConfig[item.severity];
+            const heuristicBadges = item.heuristics.map(h => `
+                <span class="inline-block px-2 py-0.5 rounded-md bg-purple-100/80 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 text-[11px] font-semibold mb-1 mr-1 border border-purple-200/60 dark:border-purple-800/40">
+                    ${heuristicLabels[h]}
+                </span>
+            `).join("");
+
+            const screenshotCell = item.img
+                ? `
+                    <button type="button" onclick="openLightbox(event, '${item.img}')" class="inline-flex flex-col items-center gap-1.5 group focus:outline-none">
+                        <img src="${item.img}" alt="${item.screenshotRef}: ${item.title}" class="w-28 h-20 object-cover rounded-xl border border-gray-200 dark:border-gray-700 group-hover:scale-105 group-hover:border-rose-500 transition shadow-sm bg-gray-100 dark:bg-gray-900">
+                        <span class="text-[11px] font-bold text-rose-600 dark:text-rose-400 group-hover:underline">🔍 ${item.screenshotRef}</span>
+                    </button>
+                `
+                : `
+                    <div class="inline-flex flex-col items-center justify-center px-2.5 py-2 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-dashed border-gray-300 dark:border-gray-700 text-center w-full">
+                        <span class="text-sm opacity-60 mb-0.5">🖼️</span>
+                        <span class="text-[10px] font-semibold text-gray-600 dark:text-gray-300 leading-tight">${item.screenshotRef}</span>
+                    </div>
+                `;
+
+            return `
+                <tr class="hover:bg-gray-50/80 dark:hover:bg-gray-900/40 transition-colors align-top">
+                    <td class="py-4 px-3 text-center font-extrabold text-gray-900 dark:text-white">${item.id}</td>
+                    <td class="py-4 px-4 font-bold text-gray-900 dark:text-white leading-snug">${item.title}</td>
+                    <td class="py-4 px-4">${heuristicBadges}</td>
+                    <td class="py-4 px-4 text-gray-600 dark:text-gray-300 leading-relaxed">${item.description}</td>
+                    <td class="py-4 px-3 text-center">
+                        <span class="inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${sev.classes}">
+                            ${sev.label}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4 text-gray-600 dark:text-gray-300 leading-relaxed">${item.solution}</td>
+                    <td class="py-4 px-3 text-center">${screenshotCell}</td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    document.querySelectorAll(".sev-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            activeSeverity = btn.dataset.severity;
+            document.querySelectorAll(".sev-btn").forEach(b => {
+                b.classList.remove("ring-2", "ring-offset-1", "ring-rose-500", "dark:ring-offset-gray-800");
+            });
+            btn.classList.add("ring-2", "ring-offset-1", "ring-rose-500", "dark:ring-offset-gray-800");
+            renderTable();
+        });
+    });
+
+    const heuristicSelect = document.getElementById("heuristic-filter");
+    if (heuristicSelect) {
+        heuristicSelect.addEventListener("change", (e) => {
+            activeHeuristic = e.target.value;
+            renderTable();
+        });
+    }
+
+    const searchInput = document.getElementById("search-input");
+    if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderTable();
+        });
+    }
+
+    renderHeuristicBars();
+    renderTable();
+}
+
+
+// =========================================================================
+// 11. INICIALIZAÇÃO ÚNICA (Splash Screen "Magic Move", Preloader & Barra)
 // =========================================================================
 
 function animateMilestoneBar() {
@@ -1098,6 +1445,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initUnifiedFooter();
     initLastUpdatedBadges();
     syncShowreelVideoSource();
+    initStage5Evaluation();
 
     if (currentLang === 'pt') {
         applyNativePTTranslations('pt');
