@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 6: Evaluation Results & Final Presentation | SmartGlycoAI</title>
+    <link rel="icon" type="image/jpeg" href="img/logo.jpeg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <style>
+        .glow-teal {
+            background: radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.22), transparent 60%),
+                        radial-gradient(circle at 15% 85%, rgba(13, 148, 136, 0.10), transparent 55%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- FLOATING HEADER -->
+    <header class="sticky top-4 z-50 px-4">
+        <div class="max-w-6xl mx-auto bg-white/85 dark:bg-gray-800/85 backdrop-blur-xl shadow-lg border border-gray-200/80 dark:border-gray-700/80 rounded-[2rem] px-6 py-4 transition-colors duration-300">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="text-gray-500 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400 font-semibold flex items-center transition">
+                    <span class="mr-2">←</span> Back to Menu
+                </a>
+                
+                <div class="flex items-center gap-4">
+                    <span class="hidden md:inline-block bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300 text-sm font-bold px-3.5 py-1 rounded-full border border-teal-200 dark:border-teal-800/50 cursor-default">
+                        Group 6
+                    </span>
+                    <div class="font-bold text-gray-800 dark:text-gray-200 hidden sm:block">Stage 6</div>
+                    <a href="glossary.html" class="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 transition hidden sm:inline">Glossary</a>
+                    <button onclick="toggleDarkMode()" class="text-gray-500 hover:text-yellow-500 dark:text-gray-400 dark:hover:text-yellow-400 transition text-xl">
+                        <span id="theme-icon-desktop">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto py-10 px-4 space-y-10">
+        
+        <!-- HERO BANNER STAGE 6 -->
+        <section class="bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-900 dark:from-teal-700 dark:via-teal-800 dark:to-gray-900 text-white p-8 md:p-12 rounded-[2.2rem] shadow-xl border border-teal-400/30 dark:border-teal-700/50" data-aos="fade-up">
+            <div class="flex justify-between items-start">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-4">
+                        <span class="inline-block py-1 px-3.5 rounded-full bg-white/20 text-teal-50 text-xs font-bold uppercase tracking-wider border border-white/20">
+                            Phase 2 • Final Delivery
+                        </span>
+                        <span class="inline-block py-1 px-3.5 rounded-full bg-amber-400/20 text-amber-100 text-xs font-bold uppercase tracking-wider border border-amber-300/30">
+                            Mandatory: Presentation
+                        </span>
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold mb-3 tracking-tight">Stage 6: Evaluation Results &amp; Final Presentation</h1>
+                    <p class="text-teal-100 text-base md:text-lg max-w-3xl">
+                        <strong>Objective:</strong> Plan and implement final post-heuristic evaluation corrections, justify design decisions, and present the complete SmartGlycoAI interactive system.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3 text-xs font-medium text-teal-100/90">
+                        <span class="bg-black/20 px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
+                            <span class="opacity-70">Lab Class:</span> P1
+                        </span>
+                        <span class="bg-black/20 px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
+                            <span class="opacity-70">Professor:</span> Teresa Romão
+                        </span>
+                        <span class="bg-black/20 px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
+                            <span class="opacity-70">Deadline:</span> December 6th, 2026
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. POST-HEURISTIC EVALUATION FIXES TABLE -->
+        <section class="bg-white dark:bg-gray-800/90 glow-teal rounded-[2rem] p-6 md:p-8 shadow-sm border border-gray-200/80 dark:border-gray-700/80" data-aos="fade-up">
+            <div class="flex items-center gap-3 border-b border-gray-200/80 dark:border-gray-700/80 pb-4 mb-6">
+                <span class="bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300 w-9 h-9 rounded-full flex items-center justify-center font-bold border border-teal-200 dark:border-teal-700/50">1</span>
+                <h2 class="text-2xl font-bold dark:text-white tracking-tight">Post-Evaluation Issues &amp; Implemented Fixes</h2>
+            </div>
+            
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                Summary of usability issues identified following the Stage 5 Heuristic Evaluation and internal quality review, prioritized by severity and resolved in the final release.
+            </p>
+
+            <div class="overflow-x-auto rounded-2xl border border-gray-200/80 dark:border-gray-700/80">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-gray-100/90 dark:bg-gray-900/80 text-gray-700 dark:text-gray-200 uppercase text-[11px] tracking-wider border-b border-gray-200 dark:border-gray-700">
+                            <th class="py-3.5 px-4 font-extrabold">ID</th>
+                            <th class="py-3.5 px-4 font-extrabold">Screen / Component</th>
+                            <th class="py-3.5 px-4 font-extrabold">Identified Problem</th>
+                            <th class="py-3.5 px-4 font-extrabold">Nielsen Heuristic</th>
+                            <th class="py-3.5 px-4 font-extrabold">Severity</th>
+                            <th class="py-3.5 px-4 font-extrabold">Implemented Solution</th>
+                            <th class="py-3.5 px-4 font-extrabold text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200/80 dark:divide-gray-700/80 bg-white/60 dark:bg-gray-800/40">
+                        <tr class="hover:bg-teal-50/40 dark:hover:bg-gray-700/30 transition">
+                            <td class="py-4 px-4 font-extrabold text-teal-600 dark:text-teal-400 align-top">P1</td>
+                            <td class="py-4 px-4 font-bold text-gray-900 dark:text-white align-top">CareTab (Health Hub)</td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Duplicate scheduling action: both the <em>Book Visit</em> button on the doctor's card and the <em>Next Visit</em> card opened the exact same calendar modal.</td>
+                            <td class="py-4 px-4 text-gray-600 dark:text-gray-400 align-top">Aesthetic &amp; Minimalist Design / Consistency &amp; Standards</td>
+                            <td class="py-4 px-4 align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Medium</span></td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Removed the redundant button from Dr. Joana Sílvia's card (keeping a full-width <em>Send Message</em> button) and centralized appointment viewing and booking in the <em>Next Visit</em> card.</td>
+                            <td class="py-4 px-4 text-center align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 whitespace-nowrap">Fixed ✓</span></td>
+                        </tr>
+
+                        <tr class="hover:bg-teal-50/40 dark:hover:bg-gray-700/30 transition">
+                            <td class="py-4 px-4 font-extrabold text-teal-600 dark:text-teal-400 align-top">P2</td>
+                            <td class="py-4 px-4 font-bold text-gray-900 dark:text-white align-top">HomeTab, CareTab &amp; DoctorPatientDetail (Web)</td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">On Web/Desktop viewports, the mobile-first layout stretched grid cards into disproportionate squares and flattened the CGM chart, wasting horizontal space.</td>
+                            <td class="py-4 px-4 text-gray-600 dark:text-gray-400 align-top">Aesthetic &amp; Minimalist Design / Flexibility &amp; Efficiency of Use</td>
+                            <td class="py-4 px-4 align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300">High</span></td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Implemented dedicated responsive Web layouts (<code>LayoutBuilder</code> with <code>kIsWeb</code> &amp; <code>maxWidth &gt;= 700px</code>, centered via <code>ConstrainedBox</code>), organizing content into balanced 2-column grids while preserving native mobile UX.</td>
+                            <td class="py-4 px-4 text-center align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 whitespace-nowrap">Fixed ✓</span></td>
+                        </tr>
+
+                        <tr class="hover:bg-teal-50/40 dark:hover:bg-gray-700/30 transition">
+                            <td class="py-4 px-4 font-extrabold text-teal-600 dark:text-teal-400 align-top">P3</td>
+                            <td class="py-4 px-4 font-bold text-gray-900 dark:text-white align-top">DoctorProfileScreen</td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Clicking <em>Log Out</em> terminated the clinical session immediately without confirmation, increasing the risk of accidental exit.</td>
+                            <td class="py-4 px-4 text-gray-600 dark:text-gray-400 align-top">Error Prevention / User Control &amp; Freedom</td>
+                            <td class="py-4 px-4 align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Medium</span></td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Added a confirmation dialog (<code>AlertDialog</code>) with explicit choices (<em>Cancel</em> vs. <em>Yes, Log Out</em>) before clearing session state and returning to Login.</td>
+                            <td class="py-4 px-4 text-center align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 whitespace-nowrap">Fixed ✓</span></td>
+                        </tr>
+
+                        <tr class="hover:bg-teal-50/40 dark:hover:bg-gray-700/30 transition">
+                            <td class="py-4 px-4 font-extrabold text-teal-600 dark:text-teal-400 align-top">P4</td>
+                            <td class="py-4 px-4 font-bold text-gray-900 dark:text-white align-top">DoctorDashboard, PatientDetail &amp; CareTab</td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Firestore appointment synchronization mismatch (documents stored under inconsistent IDs) and potential confusion between cancelling a visit and deleting a patient record.</td>
+                            <td class="py-4 px-4 text-gray-600 dark:text-gray-400 align-top">Visibility of System Status / Error Prevention</td>
+                            <td class="py-4 px-4 align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300">High</span></td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Unified read/write paths by unique <code>patientId</code> with explicit <code>isCancelled</code> and <code>status</code> (<code>scheduled</code>/<code>cancelled</code>) fields. Cancellation requires confirmation, notifies via chat/push, and keeps the patient visible with a <em>Cancelled</em> badge.</td>
+                            <td class="py-4 px-4 text-center align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 whitespace-nowrap">Fixed ✓</span></td>
+                        </tr>
+
+                        <tr class="hover:bg-teal-50/40 dark:hover:bg-gray-700/30 transition">
+                            <td class="py-4 px-4 font-extrabold text-teal-600 dark:text-teal-400 align-top">P5</td>
+                            <td class="py-4 px-4 font-bold text-gray-900 dark:text-white align-top">DoctorPatientDetailScreen</td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">No direct shortcut to clinician profile settings (language, high-contrast mode, availability, logout) while viewing an individual patient's clinical record.</td>
+                            <td class="py-4 px-4 text-gray-600 dark:text-gray-400 align-top">Consistency &amp; Standards / User Control &amp; Freedom</td>
+                            <td class="py-4 px-4 align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">Low</span></td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Added the clinician avatar shortcut to the <code>AppBar</code> of the patient detail view, matching the navigation pattern on <code>DoctorDashboard</code>.</td>
+                            <td class="py-4 px-4 text-center align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 whitespace-nowrap">Fixed ✓</span></td>
+                        </tr>
+
+                        <tr class="hover:bg-teal-50/40 dark:hover:bg-gray-700/30 transition">
+                            <td class="py-4 px-4 font-extrabold text-teal-600 dark:text-teal-400 align-top">P6</td>
+                            <td class="py-4 px-4 font-bold text-gray-900 dark:text-white align-top">Web Application (<code>web/</code>)</td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Browser tab displayed the default Flutter icon instead of the SmartGlycoAI brand identity.</td>
+                            <td class="py-4 px-4 text-gray-600 dark:text-gray-400 align-top">Match Between System &amp; Real World / Polish</td>
+                            <td class="py-4 px-4 align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">Low</span></td>
+                            <td class="py-4 px-4 text-gray-700 dark:text-gray-300 align-top">Configured <code>flutter_launcher_icons</code> to permanently generate <code>web/favicon.png</code> and PWA manifest icons from the official SmartGlycoAI logo.</td>
+                            <td class="py-4 px-4 text-center align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 whitespace-nowrap">Fixed ✓</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2. DESIGN DECISIONS & CLINICAL JUSTIFICATIONS -->
+        <section class="bg-white dark:bg-gray-800/90 glow-teal rounded-[2rem] p-8 shadow-sm border border-gray-200/80 dark:border-gray-700/80" data-aos="fade-up">
+            <div class="flex items-center gap-3 border-b border-gray-200/80 dark:border-gray-700/80 pb-4 mb-6">
+                <span class="bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300 w-9 h-9 rounded-full flex items-center justify-center font-bold border border-teal-200 dark:border-teal-700/50">2</span>
+                <h2 class="text-2xl font-bold dark:text-white tracking-tight">Justified Design Decisions</h2>
+            </div>
+
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                Core interaction choices intentionally preserved due to the safety-critical clinical requirements of Type 1 Diabetes self-management:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-5 rounded-2xl bg-rose-50/60 dark:bg-rose-900/10 border border-rose-200/70 dark:border-rose-800/40">
+                    <h3 class="font-bold text-rose-700 dark:text-rose-400 text-base mb-2">🚨 High-Contrast SOS Button &amp; Confirmation</h3>
+                    <p class="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Although the bold red/amber styling breaks the soft visual harmony of surrounding cards, emergency hypoglycemia assistance must be immediately locatable under cognitive stress. Requiring a confirmation dialog adds one tap but prevents accidental clinical alerts (<em>Error Prevention</em>).
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-blue-50/60 dark:bg-blue-900/10 border border-blue-200/70 dark:border-blue-800/40">
+                    <h3 class="font-bold text-blue-700 dark:text-blue-400 text-base mb-2">➕ Draggable Floating Action Button (SpeedDial)</h3>
+                    <p class="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                        In data-dense screens featuring CGM curves and insulin metrics, a fixed bottom-right FAB can occlude underlying values. Allowing users to drag the button anywhere on screen with adaptive SpeedDial menu expansion ensures <em>Flexibility &amp; Efficiency of Use</em>.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-900/10 border border-amber-200/70 dark:border-amber-800/40">
+                    <h3 class="font-bold text-amber-700 dark:text-amber-400 text-base mb-2">🗂️ Separating Visit Cancellation from Patient Deletion</h3>
+                    <p class="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                        On the clinician console, cancelling an appointment frees the time slot while preserving the patient's longitudinal glucose history and active chat channel. Removing a patient from the roster is isolated as a separate destructive action with an explicit irreversibility warning.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-teal-50/60 dark:bg-teal-900/10 border border-teal-200/70 dark:border-teal-800/40">
+                    <h3 class="font-bold text-teal-700 dark:text-teal-400 text-base mb-2">👁️ Global High-Contrast Mode &amp; Instant PT/EN</h3>
+                    <p class="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                        People living with Type 1 Diabetes face elevated risk of diabetic retinopathy and visual fatigue. Our global High-Contrast theme replaces translucent gradients with pure black backgrounds and high-legibility yellow (<code>#FFD600</code>) and white strokes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DEMO & PRESENTATION WALKTHROUGH -->
+        <section class="bg-white dark:bg-gray-800/90 glow-teal rounded-[2rem] p-8 shadow-sm border border-gray-200/80 dark:border-gray-700/80" data-aos="fade-up">
+            <div class="flex items-center gap-3 border-b border-gray-200/80 dark:border-gray-700/80 pb-4 mb-6">
+                <span class="bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300 w-9 h-9 rounded-full flex items-center justify-center font-bold border border-teal-200 dark:border-teal-700/50">3</span>
+                <h2 class="text-2xl font-bold dark:text-white tracking-tight">Final Demo &amp; Presentation Script</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-gray-50 dark:bg-gray-900/50 p-5 rounded-2xl border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-2">Target Profile 1 — Patient</h3>
+                    <p class="font-bold text-gray-900 dark:text-white text-sm mb-1">João Antunes (<code>joao@smartglyco.pt</code> / <code>1234</code>)</p>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Needs instant visibility of current glucose, upcoming hypoglycemia risk, frictionless meal/insulin logging (AI camera or manual + barcode), appointment management, and urgent SOS escalation.
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-gray-900/50 p-5 rounded-2xl border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-2">Target Profile 2 — Endocrinologist</h3>
+                    <p class="font-bold text-gray-900 dark:text-white text-sm mb-1">Dr. Joana Sílvia (<code>joana@smartglyco.pt</code> / <code>1234</code>)</p>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Uses <em>SmartGlyco Pro</em> on mobile or desktop Web to triage SOS alerts, analyze AGP/TIR/CV/GMI metrics, adjust therapeutic parameters (ICR, ISF, target, basal), record clinical notes, and manage visits.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white/90 dark:bg-gray-900/60 p-6 rounded-[1.5rem] border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300 px-3 py-1 rounded-full mb-3">Scenario 1</span>
+                    <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">Daily Monitoring &amp; Prediction</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Showcase the 2-column responsive Web HomeTab, draggable <code>+</code> SpeedDial (AI meal scan &amp; manual bolus), predictive hypoglycemia alert simulation (bell icon), and instant PT/EN + High-Contrast accessibility toggles.
+                    </p>
+                </div>
+
+                <div class="bg-white/90 dark:bg-gray-900/60 p-6 rounded-[1.5rem] border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300 px-3 py-1 rounded-full mb-3">Scenario 2</span>
+                    <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">Care Hub &amp; SOS Safety</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Highlight the post-evaluation cleanup in <code>CareTab</code> (eliminating duplicate booking buttons), schedule a visit with live chat feedback, and demonstrate the guarded SOS confirmation flow.
+                    </p>
+                </div>
+
+                <div class="bg-white/90 dark:bg-gray-900/60 p-6 rounded-[1.5rem] border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300 px-3 py-1 rounded-full mb-3">Scenario 3</span>
+                    <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">Clinical Triage &amp; Telemedicine</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Switch to Dr. Joana's 2-column Web console, resolve João's live SOS alert, inspect AGP/TIR curves (24h/7d/30d), adjust ICR/ISF therapy settings, test real-time visit cancellation, and verify the new AppBar profile shortcut and logout confirmation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DELIVERABLES & ARCHIVE (STAGE 5 & STAGE 6) -->
+        <section class="bg-white dark:bg-gray-800/90 rounded-[2rem] p-8 shadow-sm border border-gray-200/80 dark:border-gray-700/80" data-aos="fade-up">
+            <div class="flex items-center gap-4 mb-6">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">Stage 6 Submission Report</h2>
+                <div class="h-px bg-gray-200 dark:bg-gray-700 flex-grow"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Stage 6 Report -->
+                <a href="docs/IPM_stage_6_Group_06.pdf" download class="flex items-center justify-between bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 hover:border-teal-500 dark:hover:border-teal-500 hover:shadow-md transition group cursor-pointer rounded-2xl p-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-11 h-11 bg-teal-100 dark:bg-teal-900/30 text-teal-600 rounded-xl flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-110 transition-transform">
+                            📄
+                        </div>
+                        <div class="truncate">
+                            <div class="font-bold text-gray-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors text-sm truncate">Stage 6 Final Report</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">IPM_stage_6_Group_06.pdf</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 px-3 py-1.5 rounded-full border border-teal-200/50 dark:border-teal-800 group-hover:bg-teal-600 group-hover:text-white transition flex-shrink-0 ml-2">
+                        PDF ↓
+                    </span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 py-8 text-center text-sm mt-12 flex flex-col items-center transition-colors duration-300">
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-gray-300 dark:border-gray-600 mb-3 opacity-60">
+            <img src="img/logo.jpeg" alt="Logo" class="w-full h-full object-cover">
+        </div>
+        <p>&copy; 2026 SmartGlycoAI. Academic Project.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
