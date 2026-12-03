@@ -125,8 +125,8 @@ function applyNativePTTranslations(lang) {
         'Quick walkthrough of SmartGlycoAI features': 'Demonstração rápida das funcionalidades do SmartGlycoAI',
         'SmartGlycoAI — App Showreel': 'SmartGlycoAI — Vídeo de Apresentação',
         'Project Milestone Progress': 'Progresso dos Marcos do Projeto',
-        'Stage 4 finished • Stage 5 (Heuristic Evaluation) currently active': 'Fase 4 concluída • Fase 5 (Avaliação Heurística) atualmente ativa',
-        '80% Completed': '80% Concluído',
+        'All stages completed • Ready for final presentation & demo': 'Todas as fases concluídas • Pronto para apresentação final e demonstração',
+        '100% Completed': '100% Concluído',
         'Phase 1': 'Fase 1',
         'Phase 2': 'Fase 2',
         'Stage 1': 'Fase 1',
@@ -141,6 +141,7 @@ function applyNativePTTranslations(lang) {
         'Computational Prototype': 'Protótipo Computacional',
         'Heuristic Evaluation': 'Avaliação Heurística',
         'Evaluation Results': 'Resultados da Avaliação',
+        'Post-evaluation fixes, design justifications, and final project presentation.': 'Correções pós-avaliação, justificações de design e apresentação final do projeto.',
         'View report': 'Ver relatório',
         'Available soon': 'Disponível em breve',
         'Mandatory: Presentation': 'Obrigatório: Apresentação',
@@ -631,7 +632,7 @@ window.addEventListener('keydown', (e) => {
 // =========================================================================
 
 function initSpotlightAndTilt() {
-    const cards = document.querySelectorAll('.glow-blue, .glow-green, .glow-purple, .glow-amber, .glow-rose');
+    const cards = document.querySelectorAll('.glow-blue, .glow-green, .glow-purple, .glow-amber, .glow-rose, .glow-teal');
 
     cards.forEach(card => {
         card.classList.add('spotlight-card');
@@ -676,6 +677,7 @@ function initStageNavigation() {
         { file: 'stage3.html', label: isPT ? 'Fase 3' : 'Stage 3', title: isPT ? '1.º Protótipo Interativo' : 'Interactive Prototype' },
         { file: 'stage4.html', label: isPT ? 'Fase 4' : 'Stage 4', title: isPT ? 'Protótipo Funcional' : 'Functional Prototype' },
         { file: 'stage5.html', label: isPT ? 'Fase 5' : 'Stage 5', title: isPT ? 'Avaliação Heurística' : 'Heuristic Evaluation' },
+        { file: 'stage6.html', label: isPT ? 'Fase 6' : 'Stage 6', title: isPT ? 'Resultados e Apresentação' : 'Evaluation Results & Presentation' },
         { file: 'app.html',    label: isPT ? 'Arquitetura' : 'Architecture', title: isPT ? 'Arquitetura e Tech Stack' : 'App Architecture & Stack' }
     ];
 
@@ -1029,7 +1031,7 @@ function initUnifiedFooter() {
                         <li><a href="stage3.html" class="hover:text-amber-600 dark:hover:text-amber-400 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${isPT ? 'Fase 3 • 1.º Protótipo' : 'Stage 3 • 1st Prototype'}</a></li>
                         <li><a href="stage4.html" class="hover:text-purple-600 dark:hover:text-purple-400 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>${isPT ? 'Fase 4 • Protótipo Funcional' : 'Stage 4 • Functional Prototype'}</a></li>
                         <li><a href="stage5.html" class="hover:text-rose-600 dark:hover:text-rose-400 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>${isPT ? 'Fase 5 • Avaliação Heurística' : 'Stage 5 • Heuristic Evaluation'}</a></li>
-                        <li class="text-gray-400 dark:text-gray-500 flex items-center gap-2 cursor-default"><span class="w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600"></span>${isPT ? 'Fase 6 • Resultados (Em breve)' : 'Stage 6 • Evaluation Results (Soon)'}</li>
+                        <li><a href="stage6.html" class="hover:text-teal-600 dark:hover:text-teal-400 transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>${isPT ? 'Fase 6 • Resultados e Apresentação' : 'Stage 6 • Evaluation Results'}</a></li>
                     </ul>
                 </div>
 
@@ -1067,7 +1069,7 @@ function initUnifiedFooter() {
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                     </span>
-                    <span class="sg-last-updated-label font-semibold text-gray-600 dark:text-gray-300">${isPT ? 'Fase 2 • Fase 5 Ativa' : 'Phase 2 • Stage 5 Active'}</span>
+                    <span class="sg-last-updated-label font-semibold text-gray-600 dark:text-gray-300">${isPT ? 'Fase 2 • Fase 6 Concluída' : 'Phase 2 • Stage 6 Completed'}</span>
                 </div>
             </div>
 
@@ -1423,7 +1425,7 @@ function initStage5Evaluation() {
 function animateMilestoneBar() {
     const bar = document.getElementById('milestone-progress-bar');
     if (bar) {
-        const target = bar.getAttribute('data-target') || '80%';
+        const target = bar.getAttribute('data-target') || '100%';
         requestAnimationFrame(() => {
             setTimeout(() => {
                 bar.style.width = target;
